@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#121215"/>
+  <rect x="1" y="1" width="798" height="448" rx="15" stroke="#F5F0E6" stroke-opacity="0.12" stroke-width="2"/>
+  <rect x="52" y="48" width="696" height="46" rx="10" fill="#17171C" stroke="#F5F0E6" stroke-opacity="0.08"/>
+  <rect x="74" y="65" width="78" height="12" rx="6" fill="#34D399" fill-opacity="0.7"/>
+  <rect x="168" y="65" width="190" height="12" rx="6" fill="#F5F0E6" fill-opacity="0.5"/>
+  <rect x="52" y="118" width="218" height="232" rx="12" fill="#17171C" stroke="#F5F0E6" stroke-opacity="0.08"/>
+  <rect x="74" y="144" width="120" height="12" rx="6" fill="#F5F0E6" fill-opacity="0.7"/>
+  <rect x="74" y="176" width="174" height="10" rx="5" fill="#F5F0E6" fill-opacity="0.25"/>
+  <rect x="74" y="202" width="150" height="10" rx="5" fill="#F5F0E6" fill-opacity="0.25"/>
+  <rect x="74" y="294" width="174" height="32" rx="8" fill="#34D399" fill-opacity="0.16" stroke="#34D399" stroke-opacity="0.35"/>
+  <rect x="291" y="118" width="218" height="232" rx="12" fill="#17171C" stroke="#F5F0E6" stroke-opacity="0.08"/>
+  <rect x="313" y="144" width="130" height="12" rx="6" fill="#F5F0E6" fill-opacity="0.7"/>
+  <rect x="313" y="176" width="174" height="10" rx="5" fill="#F5F0E6" fill-opacity="0.25"/>
+  <rect x="313" y="202" width="144" height="10" rx="5" fill="#F5F0E6" fill-opacity="0.25"/>
+  <rect x="313" y="294" width="174" height="32" rx="8" fill="#34D399" fill-opacity="0.16" stroke="#34D399" stroke-opacity="0.35"/>
+  <rect x="530" y="118" width="218" height="232" rx="12" fill="#17171C" stroke="#F5F0E6" stroke-opacity="0.08"/>
+  <rect x="552" y="144" width="140" height="12" rx="6" fill="#F5F0E6" fill-opacity="0.7"/>
+  <rect x="552" y="176" width="174" height="10" rx="5" fill="#F5F0E6" fill-opacity="0.25"/>
+  <rect x="552" y="202" width="154" height="10" rx="5" fill="#F5F0E6" fill-opacity="0.25"/>
+  <rect x="552" y="294" width="174" height="32" rx="8" fill="#34D399" fill-opacity="0.16" stroke="#34D399" stroke-opacity="0.35"/>
+  <text x="400" y="398" text-anchor="middle" fill="#B5AFA4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">SCREENSHOT PLACEHOLDER · QuickBite</text>
+</svg>

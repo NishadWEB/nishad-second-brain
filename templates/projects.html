@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Projects — nishad.exe{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/projects.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="projects-shell">
+  <header class="projects-header">
+    <div>
+      <span class="section-label">Selected Work</span>
+      <h1 class="page-title">Software Development Projects</h1>
+      <p class="page-subtitle">
+        Backend systems, AI-integrated applications, and learning builds. Want implementation details?
+        Ask <span class="mono accent-text">nishad.exe</span> directly about any project.
+      </p>
+    </div>
+  </header>
+
+  {% if featured_project %}
+  <article class="featured-project-card">
+    <div class="featured-media">
+      <img
+        src="{% static featured_project.image %}"
+        alt="{{ featured_project.image_alt }}"
+        class="project-image"
+      >
+    </div>
+    <div class="featured-body">
+      <div class="project-badges">
+        <span class="featured-badge">
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+          </svg>
+          <span>Featured Project</span>
+        </span>
+        <span class="project-subtitle-tag">{{ featured_project.subtitle }}</span>
+      </div>
+
+      <h2 class="project-title mono">{{ featured_project.title }}</h2>
+      <p class="project-description">{{ featured_project.description }}</p>
+
+      <ul class="feature-list">
+        {% for feature in featured_project.features %}
+        <li>{{ feature }}</li>
+        {% endfor %}
+      </ul>
+
+      <div class="tech-list">
+        {% for tech in featured_project.technologies %}
+        <span class="tech-pill">{{ tech }}</span>
+        {% endfor %}
+      </div>
+
+      <div class="project-actions">
+        <a href="{% url 'chat' %}" class="btn btn-primary">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Chat with nishad.exe</span>
+        </a>
+        <a href="{% url 'chat' %}?q={{ featured_project.ask_prompt|urlencode }}" class="btn btn-secondary">
+          <span>Ask nishad.exe about this project</span>
+        </a>
+      </div>
+    </div>
+  </article>
+  {% endif %}
+
+  <div class="projects-grid">
+    {% for project in projects %}
+    <article class="project-card">
+      <div class="project-media">
+        <img
+          src="{% static project.image %}"
+          alt="{{ project.image_alt }}"
+          class="project-image"
+        >
+      </div>
+      <div class="project-body">
+        <div class="project-head">
+          <h2 class="project-title">{{ project.title }}</h2>
+          <p class="project-subtitle">{{ project.subtitle }}</p>
+        </div>
+
+        <p class="project-description">{{ project.description }}</p>
+
+        <ul class="feature-list">
+          {% for feature in project.features %}
+          <li>{{ feature }}</li>
+          {% endfor %}
+        </ul>
+
+        <div class="tech-list">
+          {% for tech in project.technologies %}
+          <span class="tech-pill">{{ tech }}</span>
+          {% endfor %}
+        </div>
+
+        <div class="project-actions">
+          {% if project.github_url %}
+          <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+              <path d="M9 18c-4.51 2-5-2-7-2"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+          {% endif %}
+          {% if project.live_url %}
+          <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <span>Live Demo</span>
+          </a>
+          {% endif %}
+          <a href="{% url 'chat' %}?q={{ project.ask_prompt|urlencode }}" class="btn btn-ghost ask-project-btn">
+            <span>Ask nishad.exe about this project</span>
+          </a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

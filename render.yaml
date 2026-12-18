@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: nishad-second-brain
+    runtime: python
+    plan: free
+    healthCheckPath: /
+    buildCommand: pip install -r requirements.txt && python manage.py migrate && python manage.py collectstatic --noinput
+    startCommand: gunicorn config.wsgi:application --workers 1 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: CHAT_MAX_MESSAGE_LENGTH
+        value: "1000"
+      - key: CHAT_MAX_HISTORY_MESSAGES
+        value: "12"
+      - key: CHAT_MAX_OUTPUT_TOKENS
+        value: "1024"
+      - key: CHAT_REQUEST_TIMEOUT
+        value: "30"

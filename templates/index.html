@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Abdul Kader Nishad M. — nishad.exe{% endblock %}
+
+{% block content %}
+<section class="home-shell">
+  <div class="home-grid">
+    <!-- Personal & Professional Introduction -->
+    <div class="intro-card">
+      <div class="profile-header">
+        <div class="profile-photo-wrap">
+          <img
+            src="{% static 'images/profile.jpg' %}"
+            alt="Abdul Kader Nishad M."
+            class="profile-photo"
+            width="156"
+            height="156"
+          >
+        </div>
+        <div class="profile-identity">
+          <span class="role-badge">Software Engineer</span>
+          <h1 class="profile-name">Abdul Kader Nishad M.</h1>
+          <p class="profile-focus">Backend Development · Exploring AI Engineering</p>
+        </div>
+      </div>
+
+      <p class="profile-bio">
+        I'm a software engineer focused on backend development using Python, Django and PostgreSQL.
+        Currently, I'm exploring AI engineering and building AI-integrated software applications.
+      </p>
+
+      <div class="stack-block">
+        <h2 class="section-label">Primary Stack</h2>
+        <ul class="stack-list">
+          <li class="stack-pill">Python</li>
+          <li class="stack-pill">Django</li>
+          <li class="stack-pill">PostgreSQL</li>
+          <li class="stack-pill stack-pill-accent">AI Engineering — Currently Learning</li>
+        </ul>
+      </div>
+
+      <div class="home-actions">
+        <a href="{% url 'resume_download' %}" class="btn btn-secondary">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" x2="12" y1="15" y2="3"/>
+          </svg>
+          <span>Download Resume</span>
+        </a>
+        <a href="{% url 'resume_view' %}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+          <span>Preview PDF</span>
+        </a>
+        <a href="{% url 'projects' %}" class="btn btn-ghost">
+          <span>View Projects</span>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="social-row">
+        <a href="https://github.com/NishadWEB" target="_blank" rel="noopener noreferrer" class="social-link">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+            <path d="M9 18c-4.51 2-5-2-7-2"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/ak-nishad-m" target="_blank" rel="noopener noreferrer" class="social-link">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect width="4" height="12" x="2" y="9"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="mailto:ak.nishad.work@gmail.com" class="social-link">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>ak.nishad.work@gmail.com</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Main AI Highlight: nishad.exe -->
+    <div class="brain-card">
+      <div class="brain-card-top">
+        <span class="ai-badge">
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+          </svg>
+          <span class="mono">nishad.exe</span>
+        </span>
+        <span class="brain-subtitle">Nishad's second brain.</span>
+      </div>
+
+      <h2 class="brain-heading">Meet my second brain.</h2>
+      <p class="brain-hook">Why just read my resume when you can have a conversation with it?</p>
+      <p class="brain-desc">
+        Instead of making you read through a lengthy portfolio, I built an AI-powered
+        version of my professional self. Ask it about my technical skills, projects,
+        experience or software development journey.
+      </p>
+
+      <!-- Static preview of the chatbot experience -->
+      <div class="chat-preview" aria-label="Static preview of nishad.exe conversation">
+        <div class="preview-header">
+          <span class="preview-status-dot" aria-hidden="true"></span>
+          <span class="mono">nishad.exe</span>
+          <span class="preview-pill">Interactive Preview</span>
+        </div>
+        <div class="preview-messages">
+          <div class="preview-msg preview-user">
+            What is your primary technical stack?
+          </div>
+          <div class="preview-msg preview-assistant">
+            My core technical stack is Python, Django, and PostgreSQL. I'm primarily
+            focused on backend software development, and currently, I'm exploring AI
+            engineering as well.
+          </div>
+        </div>
+      </div>
+
+      <div class="brain-cta-wrap">
+        <a href="{% url 'chat' %}" class="btn btn-primary btn-lg">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Chat with nishad.exe</span>
+        </a>
+        <span class="brain-hint">No login required · Live streaming responses</span>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#121215"/>
+  <rect x="1" y="1" width="798" height="448" rx="15" stroke="#F5F0E6" stroke-opacity="0.12" stroke-width="2"/>
+  <rect x="36" y="34" width="728" height="44" rx="10" fill="#1A1A1F" stroke="#F5F0E6" stroke-opacity="0.08"/>
+  <circle cx="62" cy="56" r="6" fill="#34D399"/>
+  <rect x="82" y="50" width="96" height="12" rx="6" fill="#F5F0E6" fill-opacity="0.75"/>
+  <rect x="640" y="46" width="104" height="20" rx="10" fill="#34D399" fill-opacity="0.15" stroke="#34D399" stroke-opacity="0.4"/>
+  <rect x="64" y="114" width="440" height="58" rx="12" fill="#18181D" stroke="#F5F0E6" stroke-opacity="0.08"/>
+  <rect x="84" y="132" width="220" height="10" rx="5" fill="#F5F0E6" fill-opacity="0.65"/>
+  <rect x="84" y="150" width="320" height="8" rx="4" fill="#F5F0E6" fill-opacity="0.25"/>
+  <rect x="296" y="196" width="440" height="48" rx="12" fill="#34D399" fill-opacity="0.12" stroke="#34D399" stroke-opacity="0.28"/>
+  <rect x="320" y="215" width="280" height="10" rx="5" fill="#F5F0E6" fill-opacity="0.75"/>
+  <rect x="64" y="268" width="480" height="72" rx="12" fill="#18181D" stroke="#F5F0E6" stroke-opacity="0.08"/>
+  <rect x="84" y="288" width="380" height="10" rx="5" fill="#34D399" fill-opacity="0.7"/>
+  <rect x="84" y="308" width="340" height="8" rx="4" fill="#F5F0E6" fill-opacity="0.3"/>
+  <rect x="64" y="370" width="672" height="42" rx="10" fill="#16161B" stroke="#F5F0E6" stroke-opacity="0.12"/>
+  <text x="400" y="396" text-anchor="middle" fill="#B5AFA4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">PREVIEW PLACEHOLDER · nishad.exe</text>
+</svg>

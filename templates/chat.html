@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Chat — nishad.exe{% endblock %}
+{% block body_class %}page-chat{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/chat.css' %}">
+{% endblock %}
+
+{% block content %}
+<section
+  class="chat-app"
+  id="chat-app"
+  data-chat-url="{% url 'chat_api' %}"
+  data-reset-url="{% url 'chat_reset' %}"
+  data-max-length="{{ max_message_length }}"
+  data-avatar-url="{% static 'images/profile.jpg' %}"
+>
+  <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}" id="csrf-token-input">
+
+  <!-- Chat Top Bar -->
+  <div class="chat-topbar">
+    <div class="chat-identity">
+      <div class="chat-avatar">
+        <img
+          src="{% static 'images/profile.jpg' %}"
+          alt="nishad.exe"
+          class="avatar-photo"
+        >
+      </div>
+      <div>
+        <div class="chat-title mono">nishad.exe</div>
+        <div class="chat-subtitle">Nishad's second brain.</div>
+      </div>
+    </div>
+
+    <div class="chat-topbar-actions">
+      <a href="{% url 'resume_download' %}" class="btn btn-ghost btn-sm" title="Download Resume PDF">
+        <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" x2="12" y1="15" y2="3"/>
+        </svg>
+        <span>Resume</span>
+      </a>
+      <button type="button" class="btn btn-secondary btn-sm" id="new-chat-btn">
+        <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14"/><path d="M5 12h14"/>
+        </svg>
+        <span>New conversation</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Scrollable Conversation Area (scrollbar hidden) -->
+  <div class="chat-messages" id="chat-messages" tabindex="0" aria-live="polite">
+    <div class="chat-messages-inner" id="chat-messages-inner">
+      <!-- Welcome Screen -->
+      <div class="chat-welcome" id="chat-welcome" {% if chat_history %}hidden{% endif %}>
+        <div class="welcome-avatar">
+          <img
+            src="{% static 'images/profile.jpg' %}"
+            alt="Abdul Kader Nishad M."
+            class="avatar-photo"
+          >
+        </div>
+        <h1 class="welcome-title">Hey, I'm <span class="mono accent-text">nishad.exe</span> 👋</h1>
+        <p class="welcome-subtitle">Nishad's second brain.</p>
+        <p class="welcome-description">
+          Why read a lengthy portfolio when you can have a conversation with it?
+          Ask me about Nishad's technical skills, projects, experience or software development journey.
+        </p>
+
+        <div class="suggestions-grid" id="suggestions-grid">
+          {% for question in suggested_questions %}
+          <button type="button" class="suggestion-chip" data-question="{{ question }}">
+            <span>{{ question }}</span>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Existing Session History -->
+      {% for msg in chat_history %}
+        {% if msg.role == "user" %}
+
+        <div class="message-row message-row-user">
+          <div class="message-bubble message-user">{{ msg.content }}</div>
+        </div>
+
+        {% elif msg.role == "assistant" %}
+
+        <div class="message-row message-row-assistant">
+          <div class="message-avatar">
+            <img
+              src="{% static 'images/profile.jpg' %}"
+              alt="nishad.exe"
+              class="avatar-photo"
+            >
+          </div>
+          <div class="message-assistant-wrap">
+            <div class="message-meta">
+              <span class="mono">nishad.exe</span>
+            </div>
+            <div class="message-bubble message-assistant" data-raw-markdown-pending="true">{{ msg.content }}</div>
+            <div class="message-actions">
+              <button type="button" class="copy-btn" aria-label="Copy response">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                </svg>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {% endif %}
+
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Composer Area -->
+  <div class="chat-composer-wrap">
+    <form class="chat-composer" id="chat-form" autocomplete="off">
+      <textarea
+        id="chat-input"
+        class="chat-input"
+        rows="1"
+        maxlength="{{ max_message_length }}"
+        placeholder="Ask me anything about Nishad..."
+        aria-label="Ask me anything about Nishad"
+      >{{ prefill_question }}</textarea>
+      <div class="composer-actions">
+        <button type="button" class="btn-stop" id="stop-btn" hidden aria-label="Stop generating">
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="6" width="12" height="12" rx="2"/>
+          </svg>
+          <span>Stop</span>
+        </button>
+        <button type="submit" class="btn-send" id="send-btn" aria-label="Send message">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m22 2-7 20-4-9-9-4Z"/>
+            <path d="M22 2 11 13"/>
+          </svg>
+        </button>
+      </div>
+    </form>
+    <p class="chat-disclaimer">
+      nishad.exe is an AI representative and may occasionally make mistakes.
+      Visitor messages are processed by an external AI provider.
+    </p>
+  </div>
+  
+</section>
+{% endblock %}
+
+{% block footer %}{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/vendor/marked-18.4.2.umd.min.js' %}"></script>
+<script src="{% static 'js/vendor/purify-3.5.1.min.js' %}"></script>
+<script src="{% static 'js/chat.js' %}"></script>
+{% endblock %}
