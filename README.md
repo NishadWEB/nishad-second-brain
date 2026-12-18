@@ -2,7 +2,7 @@
 
 # `nishad.exe` — Nishad's Second Brain
 
-**An AI-integrated personal portfolio for Abdul Kader Nishad M.**
+**My Digital Self, someone you can actually talk to.**
 
 *"Why just read my resume when you can have a conversation with it?"*
 
